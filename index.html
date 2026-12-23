@@ -283,6 +283,56 @@ dialog:not(.assessment-dialog)[open]>.dialog-body{flex:1 1 auto;min-height:0;max
 /* Read-only fields (Node ID, Parent Node ID, Lesson ID, Level / Type) look locked everywhere */
 input[readonly],textarea[readonly]{background:var(--soft,#f1f1f7);color:#5a5c72;caret-color:transparent;cursor:not-allowed;user-select:none}
 input[readonly]:focus,textarea[readonly]:focus{outline:none;box-shadow:none}
+
+.structure-tools{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}
+.syl-edit-tools{width:100%;align-items:center}
+#moveNodeDialog{width:min(820px,calc(100vw - 24px));max-width:none}
+#moveNodeDialog .dialog-body{padding-top:16px}
+.move-steps{display:flex;gap:8px;list-style:none;margin:0;padding:12px 20px;border-bottom:1px solid #e4e2ee;background:#faf9fe}
+.move-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:#6b6880;border-bottom:3px solid #e4e2ee;padding-bottom:8px}
+.move-steps li span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e9e7f3;font-weight:700;font-size:12px}
+.move-steps li.on{color:#1f1836;font-weight:700;border-color:#5b35c5}
+.move-steps li.on span,.move-steps li.done span{background:#5b35c5;color:#fff}
+.move-steps li.done{border-color:#b6a6ea}
+.move-chosen{background:#f1eefc;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.move-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.move-bar input{flex:1 1 180px;width:auto;min-width:0}
+.move-bar select{width:auto;flex:0 0 auto}
+.move-seg{display:flex;background:#eeecf6;border-radius:9px;padding:3px}
+.move-seg button{border:0;background:none;border-radius:7px;padding:6px 14px;font:inherit;font-weight:700;color:#57536b;cursor:pointer}
+.move-seg button[aria-pressed=true]{background:#fff;color:#3d2396;box-shadow:0 1px 3px #0002}
+.move-list{height:min(46vh,420px);overflow:auto;border:1px solid #e0deeb;border-radius:12px}
+.move-group{position:sticky;top:0;background:#f6f5fb;padding:7px 14px;font-size:12px;font-weight:700;color:#57536b;border-bottom:1px solid #e7e5f0;z-index:1}
+.move-row{display:flex;flex-direction:row;align-items:center;gap:12px;padding:11px 14px;margin:0;border-bottom:1px solid #efedf6;cursor:pointer}
+.move-row:hover{background:#faf9fe}
+.move-row input{width:16px;height:16px;min-height:0;padding:0;margin:0;flex:none;accent-color:#5b35c5}
+.move-row:has(input:checked){background:#f1eefc;box-shadow:inset 4px 0 0 #5b35c5}
+.move-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.move-main b{font-size:14.5px}
+.move-sub{font-size:12.5px;color:#6b6880;font-weight:400}
+.move-tag{font-size:12px;color:#57536b;background:#efedf6;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.move-row.off{cursor:default;background:#fbfbfd}
+.move-row.off b{color:#8b889c}
+.move-pickbar{display:flex;align-items:center;gap:14px;padding:0 4px 8px;font-size:13px}
+.move-pickbar label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:0;cursor:pointer}
+.move-pickbar input{width:16px;height:16px;min-height:0;padding:0;margin:0 0 0 11px;accent-color:#5b35c5}
+.move-pickbar b{margin-left:auto;color:#3d2396}
+.move-items{border:1px solid #e0deeb;border-radius:12px;max-height:min(30vh,260px);overflow:auto;margin:10px 0 14px}
+.move-item{padding:9px 14px;border-bottom:1px solid #efedf6;display:flex;flex-direction:column;gap:2px}
+.move-dest{border:2px solid #5b35c5;background:#f8f6ff;border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.move-empty{padding:28px;text-align:center;color:#6b6880}
+.move-compare{display:grid;grid-template-columns:1fr 40px 1fr;align-items:stretch;margin:12px 0 16px}
+.move-arrow{display:grid;place-items:center;font-size:22px;color:#5b35c5}
+.move-box{border:1px solid #e0deeb;border-radius:12px;padding:14px 16px}
+.move-box.to{border:2px solid #5b35c5;background:#f8f6ff}
+.move-box h4{margin:0 0 10px}
+.move-box dl{display:grid;grid-template-columns:70px 1fr;gap:6px 10px;margin:0}
+.move-box dt{color:#6b6880;font-size:12.5px}
+.move-box dd{margin:0;font-weight:600}
+.move-box dd.changed{color:#3d2396;background:#e6defc;border-radius:5px;padding:0 6px;justify-self:start}
+.move-facts{margin:8px 0;padding-left:18px}
+.move-warn{border-left:3px solid #d98e04;background:#fff7e6;padding:8px 14px 8px 28px;color:#5c3b00}
+@media(max-width:640px){.move-compare{grid-template-columns:1fr}.move-arrow{transform:rotate(90deg);padding:4px}.move-bar select{flex:1 1 90px}.move-steps li{font-size:11.5px;flex-direction:column;text-align:center;gap:4px}}
 </style>
 </head>
 <body>
@@ -311,8 +361,8 @@ input[readonly]:focus,textarea[readonly]:focus{outline:none;box-shadow:none}
       <div class="syl-main-head"><div><h2 id="sylTitle">Raw syllabus</h2><p id="sylSummary"></p></div></div>
       <div class="syl-toolbar" role="toolbar" aria-label="Syllabus tools">
         <input id="sylSearch" type="search" aria-label="Search the syllabus" placeholder="Search titles, IDs or paths" autocomplete="off">
-        <div class="small-actions"><button class="button" id="sylExpand" type="button">Expand all</button><button class="button" id="sylCollapse" type="button">Collapse all</button><button class="button" id="showMissingAge" type="button" aria-pressed="false">Lessons without an age</button><button class="button" id="showHierarchyIssues" type="button" aria-pressed="false">Hierarchy issues</button><button class="button light" id="repairHierarchy" type="button">Repair hierarchy</button></div>
-        <div class="small-actions syl-edit-tools"><span class="undo-slot" id="undoSlotSyllabus"></span></div>
+        <div class="small-actions"><button class="button" id="sylExpand" type="button">Expand all</button><button class="button" id="sylCollapse" type="button">Collapse all</button><button class="button" id="showMissingAge" type="button" aria-pressed="false">Lessons without an age</button><button class="button" id="showHierarchyIssues" type="button" aria-pressed="false">Hierarchy issues</button></div>
+        <div class="small-actions syl-edit-tools"><span class="structure-tools"><button class="button light" id="repairHierarchy" type="button">Repair hierarchy</button><button class="button light" id="moveNode" type="button" title="Move a topic or module under a different parent">Move Syllabus Node</button></span><span class="undo-slot" id="undoSlotSyllabus"></span></div>
       </div>
       <div class="syl-tree-wrap" id="sylTreeWrap"><ul class="syl-tree" id="sylTree" aria-label="Syllabus hierarchy"></ul><div id="sylEmpty" class="syl-empty" hidden></div></div>
     </section>
@@ -544,6 +594,30 @@ input[readonly]:focus,textarea[readonly]:focus{outline:none;box-shadow:none}
    <p id="hierarchyRepairError" class="dialog-error" role="alert" hidden></p>
   </div>
   <div class="dialog-foot"><button type="button" class="button" data-close="hierarchyRepairDialog">Cancel</button><button type="submit" class="button primary" id="applyHierarchyRepair">Move selected lessons</button></div>
+ </form>
+</dialog>
+
+<dialog id="moveNodeDialog" aria-labelledby="moveNodeTitle">
+ <form id="moveNodeForm">
+  <div class="move-top">
+   <div class="dialog-head"><h2 id="moveNodeTitle">Move Syllabus Node</h2><button type="button" class="button" data-close="moveNodeDialog">Close</button></div>
+   <ol class="move-steps" id="moveSteps"><li><span>1</span>What to move</li><li><span>2</span>New parent</li><li><span>3</span>Confirm</li></ol>
+  </div>
+  <div class="dialog-body">
+   <div id="movePick">
+    <div class="move-chosen" id="moveChosen" hidden></div>
+    <div class="move-bar">
+     <div class="move-seg" id="moveType" role="group" aria-label="Node type"><button type="button" data-type="topic" aria-pressed="true">Topics</button><button type="button" data-type="module" aria-pressed="false">Modules</button></div>
+     <input id="moveSearch" type="search" placeholder="Search name, ID or location" aria-label="Search" autocomplete="off">
+     <select id="moveProgram" aria-label="Program"></select><select id="moveGrade" aria-label="Grade"></select><select id="moveTerm" aria-label="Term"></select>
+    </div>
+    <div class="move-pickbar" id="movePickbar"><label><input type="checkbox" id="moveAll"> <span id="moveAllLabel">Select all shown</span></label><b id="moveCounter" role="status"></b><button type="button" class="text-button" id="moveClear">Clear selection</button></div>
+    <div class="move-list" id="moveList" role="group" aria-label="Choices"></div>
+   </div>
+   <div id="moveReview" hidden></div>
+   <p id="moveError" class="dialog-error" role="alert" hidden></p>
+  </div>
+  <div class="dialog-foot"><button type="button" class="button move-cancel" data-close="moveNodeDialog">Cancel</button><button type="button" class="button" id="moveBack" hidden>Back</button><button type="submit" class="button primary" id="moveNext" disabled>Continue</button></div>
  </form>
 </dialog>
 
@@ -2442,7 +2516,12 @@ function sylOrdered(node) {
 }
 function sylAllNodeKeys(root) {
   const keys = [];
-  const walk = node => { for (const child of node.children.values()) { if (child.children.size) keys.push(child.key); walk(child); } };
+  // Empty headings count too: they open to show their "+ Add" link.
+  const openable = node => {
+    const row = node.rows[0];
+    return node.children.size || !node.lesson || (row && !textValue(row[rawCol['Lesson ID']]).trim() && rawHierarchyLevel(row) !== 'Lesson');
+  };
+  const walk = node => { for (const child of node.children.values()) { if (openable(child)) keys.push(child.key); walk(child); } };
   walk(root);
   return keys;
 }
@@ -2635,6 +2714,7 @@ function renderSyllabusTree() {
   const directIssueCount = hierarchyRepairGroups().reduce((total, group) => total + group.rows.length, 0);
   repairButton.textContent = directIssueCount ? 'Repair hierarchy (' + displayCount(directIssueCount) + ')' : 'Repair hierarchy';
   repairButton.disabled = !directIssueCount;
+  byId('moveNode').disabled = !rawRows.length;
   const root = buildSyllabusTree();
   sylAllKeys = sylAllNodeKeys(root);
   if (!sylOpenReady && !sylOpen.size && root.children.size) {
@@ -4172,6 +4252,429 @@ async function applyHierarchyRepair(event) {
     byId('hierarchyRepairDialog').showModal();
   } finally { setFileOperation(false); updateHierarchyRepairCount(); }
 }
+// Move Syllabus Node: re-parent a topic (leaf lesson) under another module, or a module (with everything
+// beneath it) under another course. Existing rows are edited in place, so nothing is deleted or recreated.
+let moveTree = null, moveTarget = null, movePlan = null;
+let moveStep = 1, moveType = 'topic';
+let moveSources = [], moveTargets = [];
+const moveSelected = new Map(); // ticked topics, or ticked modules, kept while searching and filtering
+const moveKey = item => JSON.stringify([item.type, item.node.key, item.row ? rawIdentity(item.row) : '']);
+const moveSelection = () => [...moveSelected.values()];
+const movePathDepth = node => node.depth - 1; // Grade = 1, Term = 2, Course = 3, Module = 4
+const moveNodeLabel = node => node.names.at(-1);
+const moveNumericIds = (rows, field) => [...new Set(rows.flatMap(row => uniqueSourceIds(row[rawCol[field]])))];
+function moveIsTopicRow(row, parents) { return isSyllabusLeaf(row, parents); }
+function moveIsModule(node, parents) {
+  return movePathDepth(node) >= 4 && (node.children.size > 0 ||
+    (node.rows.length > 0 && !node.rows.some(row => moveIsTopicRow(row, parents))));
+}
+// Why a module or course cannot be used, or '' when it can.
+function moveContainerProblem(node) {
+  if (!node.rows.length) return 'No record of its own. Use Repair hierarchy or add the record first.';
+  const ids = moveNumericIds(node.rows, 'Node ID');
+  if (ids.length !== 1 || !/^\d+$/.test(ids[0])) return 'Needs exactly one numeric Node ID.';
+  return '';
+}
+function moveAllNodes(node, list = []) {
+  for (const child of sylOrdered(node)) { list.push(child); moveAllNodes(child, list); }
+  return list;
+}
+const moveParentNames = node => node.names.slice(0, -1);
+const moveCrumbs = names => names.join(' › ');
+const moveNoun = count => displayCount(count) + ' ' + moveType + (count === 1 ? '' : 's');
+const moveCount = count => displayCount(count) + (count === 1 ? ' topic' : ' topics');
+// Every choice for the current step, before the search and filters are applied.
+function moveChoices() {
+  const parents = syllabusParentPaths(rawRows);
+  const nodes = moveAllNodes(moveTree);
+  if (moveStep === 1) {
+    return nodes.flatMap(node => {
+      if (moveType === 'module') {
+        if (!moveIsModule(node, parents)) return [];
+        const ids = moveNumericIds(node.rows, 'Node ID').join(', ');
+        return [{ type: 'module', node, group: moveCrumbs(moveParentNames(node)), name: moveNodeLabel(node),
+          sub: ids ? 'Node ID ' + ids : '', tag: moveCount(node.leaves.length), problem: moveContainerProblem(node) }];
+      }
+      if (movePathDepth(node) < 4) return [];
+      return node.rows.filter(row => moveIsTopicRow(row, parents)).map(row => ({
+        type: 'topic', node, row, group: moveCrumbs(moveParentNames(node)), name: rawTitle(row) || moveNodeLabel(node),
+        sub: row[rawCol['Lesson ID']] ? 'Lesson ID ' + cleanIdList(row[rawCol['Lesson ID']]) : '', tag: '', problem: ''
+      }));
+    });
+  }
+  const wantsCourse = moveType === 'module';
+  const currentKeys = new Set(moveSelection().map(item => sylKey(moveParentNames(item.node))));
+  const currentKey = currentKeys.size === 1 ? [...currentKeys][0] : '';
+  return nodes.filter(node => wantsCourse ? movePathDepth(node) === 3 : moveIsModule(node, parents)).map(node => ({
+    node, group: moveCrumbs(moveParentNames(node)), name: moveNodeLabel(node),
+    sub: 'Node ID ' + moveNumericIds(node.rows, 'Node ID').join(', '),
+    tag: node.key === currentKey ? 'Current parent' : moveCount(node.leaves.length),
+    problem: node.key === currentKey ? 'current' : moveContainerProblem(node)
+  }));
+}
+function moveFillFilter(id, label, index, items, wanted) {
+  const select = byId(id);
+  const value = wanted ?? select.value;
+  const values = [...new Set(items.map(item => item.node.names[index]).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  select.replaceChildren(option('', 'All ' + label), ...values.map(name => option(name, name)));
+  select.value = values.includes(value) ? value : '';
+  return select.value;
+}
+function renderMoveList(filters = []) {
+  const choices = moveChoices();
+  let shown = choices;
+  [['moveProgram', 'programs'], ['moveGrade', 'grades'], ['moveTerm', 'terms']].forEach(([id, label], index) => {
+    const value = moveFillFilter(id, label, index, shown, filters[index]);
+    if (value) shown = shown.filter(item => item.node.names[index] === value);
+  });
+  const words = titleKey(byId('moveSearch').value).split(' ').filter(Boolean);
+  if (words.length) shown = shown.filter(item => {
+    const text = titleKey([item.name, item.sub, item.group, item.row ? 'Node ID ' + cleanIdList(item.row[rawCol['Node ID']]) : ''].join(' '));
+    return words.every(word => text.includes(word));
+  });
+  const list = byId('moveList');
+  list.replaceChildren();
+  if (moveStep === 1) moveSources = shown; else moveTargets = shown;
+  let group = null;
+  shown.forEach((item, index) => {
+    if (item.group !== group) {
+      group = item.group;
+      list.append(element('div', 'move-group', group));
+    }
+    const label = element('label', 'move-row' + (item.problem ? ' off' : '') + (item.problem === 'current' ? ' current' : ''));
+    const input = element('input');
+    input.type = moveStep === 1 ? 'checkbox' : 'radio';
+    input.name = 'moveChoice';
+    input.value = String(index);
+    input.disabled = Boolean(item.problem);
+    input.checked = moveStep === 1 ? moveSelected.has(moveKey(item)) : moveTarget?.key === item.node.key;
+    const main = element('span', 'move-main');
+    main.append(element('b', '', item.name), element('span', 'move-sub', item.problem && item.problem !== 'current' ? item.problem : item.sub));
+    label.append(input, main);
+    if (item.tag) label.append(element('span', 'move-tag', item.tag));
+    list.append(label);
+  });
+  if (!shown.length) list.append(element('p', 'move-empty', 'Nothing matches. Try another search or filter.'));
+  moveUpdateNext();
+}
+// Works out every field change for moving all the ticked nodes at once, and throws a readable message when it is not allowed.
+function buildMovePlan() {
+  const target = moveTarget;
+  const targetProgram = target.names[0], targetParts = target.names.slice(1);
+  const under = (parts, prefix) => prefix.every((part, index) => titleKey(part) === titleKey(parts[index]));
+  const sameProgram = (row, program) => titleKey(row[rawCol.Program]) === titleKey(program);
+  const rowsIn = (program, prefix) => rawRows.filter(row => sameProgram(row, program) &&
+    pathParts(row).length >= prefix.length && under(pathParts(row), prefix));
+  const selected = moveSelection();
+  // Items already under the destination stay put; a module inside another ticked module travels with it.
+  const already = selected.filter(item => item.node.parent.key === target.key);
+  const inside = (item, other) => other !== item && other.node.key !== item.node.key &&
+    other.node.names.length < item.node.names.length && under(item.node.names, other.node.names);
+  const sources = selected.filter(item => !already.includes(item) && !selected.some(other => inside(item, other)));
+  if (!sources.length) throw new Error(selected.length === 1 ? 'It is already under that parent.' : 'They are all already under that parent.');
+  const targetProblem = moveContainerProblem(target);
+  if (targetProblem) throw new Error('The destination cannot be used. ' + targetProblem);
+  const targetRow = target.rows.find(row => row[rawCol['Node ID']].trim());
+  const targetId = moveNumericIds(target.rows, 'Node ID')[0];
+  const targetParentIds = moveNumericIds(target.rows, 'Parent Node ID');
+  const newProgram = targetRow[rawCol.Program];
+
+  const jobs = sources.map(({ type, node, row: topic }) => {
+    const program = node.names[0], oldParts = node.names.slice(1);
+    if (titleKey(program) === titleKey(targetProgram) && under(targetParts, oldParts)) {
+      throw new Error('A node cannot be moved inside itself. Choose a parent outside this branch.');
+    }
+    const moving = type === 'topic' ? [topic] : rowsIn(program, oldParts);
+    const root = type === 'topic' ? topic : node.rows[0];
+    const leafName = pathParts(root).at(-1);
+    return { type, node, topic, root, program, oldParts, moving, leafName,
+      name: type === 'topic' ? rawTitle(topic) || leafName : leafName,
+      newRootParts: [...pathParts(targetRow), leafName] };
+  });
+  const movingSet = new Set(jobs.flatMap(job => job.moving));
+  const others = rawRows.filter(row => !movingSet.has(row));
+  const newPathOf = (job, row) => [...job.newRootParts, ...pathParts(row).slice(job.oldParts.length)].join(' > ');
+
+  // Duplicates at the destination, including two ticked items that share a name.
+  const takenNames = new Set([...target.children.values()].map(child => sylKey([child.name])));
+  for (const job of jobs) {
+    const key = sylKey([job.leafName]);
+    if (takenNames.has(key)) throw new Error('“' + moveNodeLabel(target) + '” would contain “' + job.leafName + '” twice. Untick or rename one of them.');
+    takenNames.add(key);
+  }
+  const structuralIds = rows => rows.filter(row => !row[rawCol['Lesson ID']].trim()).flatMap(row => uniqueSourceIds(row[rawCol['Node ID']]));
+  const takenIds = new Set(structuralIds(others.filter(row => sameProgram(row, newProgram))));
+  for (const job of jobs.filter(job => job.type === 'module')) {
+    const ids = new Set(structuralIds(job.moving));
+    for (const id of ids) {
+      if (takenIds.has(id)) throw new Error('Node ID ' + id + ' from “' + job.name + '” is already used in ' + newProgram + '.');
+    }
+    ids.forEach(id => takenIds.add(id));
+  }
+
+  const draft = connectedDraft();
+  const set = (row, field, value) => draftField(draft.raw, row, rawCol[field], value);
+  for (const job of jobs) {
+    const { type, node, topic, moving, oldParts } = job;
+    const oldParentRows = node.parent.rows.filter(row => !movingSet.has(row));
+    const oldParentIds = moveNumericIds(oldParentRows, 'Node ID');
+    const oldCourseIds = type === 'topic' ? moveNumericIds(oldParentRows, 'Parent Node ID') : oldParentIds;
+    for (const row of moving) {
+      set(row, 'Hierarchy Path', newPathOf(job, row));
+      set(row, 'Program', newProgram);
+    }
+    if (type === 'module') {
+      for (const row of moving) {
+        const isRoot = pathParts(row).length === oldParts.length;
+        // Rows that point at the old course (the module itself, and lessons that share its IDs) now point at the new one.
+        if (isRoot || oldCourseIds.includes(sourceId(row[rawCol['Parent Node ID']]))) set(row, 'Parent Node ID', targetId);
+      }
+      continue;
+    }
+    // A lesson normally shares its module's Node ID and Parent Node ID. A lesson with its own Node ID keeps it.
+    const nodeId = sourceId(topic[rawCol['Node ID']]);
+    const ownId = nodeId && !oldParentIds.includes(nodeId) && !oldCourseIds.includes(nodeId) &&
+      !rawRows.some(row => row !== topic && row[rawCol.Program] === topic[rawCol.Program] && hasSourceId(row[rawCol['Node ID']], nodeId));
+    if (ownId) set(topic, 'Parent Node ID', targetId);
+    else {
+      if (targetParentIds.length > 1) throw new Error('The destination module has more than one Parent Node ID. Fix that first.');
+      set(topic, 'Node ID', targetId);
+      set(topic, 'Parent Node ID', targetParentIds[0] || '');
+    }
+  }
+  const deleted = new Set(rawDeletionHistory.flat());
+  if ([...draft.raw.values()].some(row => appliesSyllabusDeletion(row, deleted))) {
+    throw new Error('The destination matches a deleted grade or row. Restore it with Undo first.');
+  }
+  validateSyllabusMoves(draft);
+  syncRawDraftToMappings(draft);
+
+  // Age groups are inherited from parents, so a move can change them.
+  const ageAt = (prog, parts) => ageByPath.get(ageKey(prog, parts))?.age || '';
+  const newAge = (job, row) => {
+    if (ageOwn(row)) return ageOwn(row);
+    const oldRow = pathParts(row), next = splitSyllabusPath(newPathOf(job, row));
+    for (let length = next.length - 1; length >= 1; length--) {
+      const travels = length >= job.newRootParts.length;
+      const age = travels ? ageAt(job.program, oldRow.slice(0, length - job.newRootParts.length + job.oldParts.length)) : ageAt(newProgram, next.slice(0, length));
+      if (age) return age;
+    }
+    return '';
+  };
+  const parents = syllabusParentPaths(rawRows);
+  const ageChanges = new Map();
+  let topics = 0;
+  for (const job of jobs) {
+    for (const row of job.moving.filter(row => moveIsTopicRow(row, parents))) {
+      topics++;
+      const before = effectiveAge(row).age, after = newAge(job, row);
+      if (before === after) continue;
+      const label = (before || 'none') + ' → ' + (after || 'none');
+      ageChanges.set(label, (ageChanges.get(label) || 0) + 1);
+    }
+  }
+  const warnings = [...ageChanges].map(([label, count]) => 'Age group changes on ' + displayCount(count) + (count === 1 ? ' topic: ' : ' topics: ') + label + '.');
+  const emptied = new Set(jobs.filter(job => !others.some(row => sameProgram(row, job.program) &&
+    pathParts(row).length >= job.oldParts.length && under(pathParts(row), job.oldParts.slice(0, -1)))).map(job => job.node.parent.name));
+  for (const name of emptied) warnings.push('“' + name + '” will have nothing left beneath it.');
+  if (jobs.some(job => job.moving.some(row => splitSyllabusPath(newPathOf(job, row)).length > 5))) {
+    warnings.push('Some rows will sit deeper than Grade > Term > Course > Module > Lesson and will show as hierarchy issues.');
+  }
+
+  const changes = { mapping: arrayChanges(draft.mapping), raw: arrayChanges(draft.raw) };
+  return {
+    type: moveType, jobs, changes, warnings, target, newProgram, topics,
+    stay: already.length,
+    carried: selected.length - already.length - sources.length,
+    clusters: new Set(changes.mapping.map(change => change.row)).size,
+    after: draft.raw.get(jobs[0].root) || jobs[0].root,
+    signature: JSON.stringify([jobs.map(job => job.moving.map(rawIdentity)), rawIdentity(targetRow)])
+  };
+}
+function moveLocationBox(heading, className, names, otherNames, row) {
+  const box = element('div', 'move-box ' + className);
+  const list = element('dl');
+  const levels = ['Program', 'Grade', 'Term', 'Course', 'Module'];
+  names.forEach((name, index) => list.append(element('dt', '', levels[index] || 'Sub-module'),
+    element('dd', className === 'to' && titleKey(name) !== titleKey(otherNames[index]) ? 'changed' : '', name)));
+  box.append(element('h4', '', heading), list, element('p', 'move-sub',
+    'Node ID ' + (cleanIdList(row[rawCol['Node ID']]) || 'none') + ' · Parent Node ID ' + (cleanIdList(row[rawCol['Parent Node ID']]) || 'none')));
+  return box;
+}
+function moveUpdateNext() {
+  byId('moveNext').disabled = fileOperation || !(moveStep === 1 ? moveSelected.size : moveTarget);
+  const boxes = [...byId('moveList').querySelectorAll('input:not(:disabled)')];
+  const ticked = boxes.filter(box => box.checked).length;
+  byId('moveAll').checked = Boolean(boxes.length) && ticked === boxes.length;
+  byId('moveAll').indeterminate = ticked > 0 && ticked < boxes.length;
+  byId('moveAll').disabled = !boxes.length;
+  byId('moveAllLabel').textContent = 'Select all shown (' + displayCount(boxes.length) + ')';
+  byId('moveCounter').textContent = displayCount(moveSelected.size) + ' selected';
+  byId('moveClear').hidden = !moveSelected.size;
+}
+function renderMoveStep() {
+  byId('movePick').hidden = moveStep === 3;
+  byId('moveReview').hidden = moveStep !== 3;
+  byId('moveBack').hidden = moveStep === 1;
+  byId('moveType').hidden = moveStep !== 1;
+  byId('movePickbar').hidden = moveStep !== 1;
+  byId('moveNext').textContent = moveStep === 3 ? 'Confirm move' : 'Continue';
+  [...byId('moveSteps').children].forEach((item, index) => {
+    item.className = index + 1 === moveStep ? 'on' : index + 1 < moveStep ? 'done' : '';
+    if (index + 1 === moveStep) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+  });
+  for (const button of byId('moveType').children) button.setAttribute('aria-pressed', String(button.dataset.type === moveType));
+  const chosen = byId('moveChosen');
+  chosen.hidden = moveStep !== 2;
+  chosen.replaceChildren();
+  if (moveStep === 2) {
+    const items = moveSelection();
+    const places = [...new Set(items.map(item => item.group))];
+    const main = element('span', 'move-main');
+    main.append(element('b', '', 'Moving ' + moveNoun(items.length) + (items.length === 1 ? ': ' + items[0].name : '')),
+      element('span', 'move-sub', (places.length === 1 ? 'Now in ' + places[0] : 'Now in ' + displayCount(places.length) + ' different places') +
+        '. Choose one new ' + (moveType === 'module' ? 'course' : 'module') + '.'));
+    chosen.append(main);
+  }
+  moveUpdateNext();
+  const panel = byId('moveReview');
+  panel.replaceChildren();
+  if (moveStep !== 3) return;
+  const plan = movePlan;
+  const count = plan.jobs.length;
+  let compare, heading;
+  if (count === 1) {
+    const [job] = plan.jobs;
+    const fromNames = [job.program, ...pathParts(job.root).slice(0, -1)];
+    const toNames = [plan.newProgram, ...pathParts(plan.after).slice(0, -1)];
+    compare = element('div', 'move-compare');
+    compare.append(moveLocationBox('Current location', 'from', fromNames, toNames, job.root),
+      element('span', 'move-arrow', '→'),
+      moveLocationBox('New location', 'to', toNames, fromNames, plan.after));
+    heading = 'Move ' + plan.type + ': ' + job.name;
+  } else {
+    compare = element('div');
+    const dest = element('div', 'move-dest');
+    dest.append(element('span', 'move-sub', 'New location'), element('b', '', moveCrumbs(plan.target.names)));
+    const items = element('div', 'move-items');
+    items.append(...plan.jobs.map(job => {
+      const item = element('div', 'move-item');
+      item.append(element('b', '', job.name), element('span', 'move-sub', 'From ' + moveCrumbs(moveParentNames(job.node))));
+      return item;
+    }));
+    compare.append(dest, items);
+    heading = 'Move ' + moveNoun(count);
+  }
+  const facts = element('ul', 'move-facts');
+  facts.append(element('li', '', plan.type === 'module'
+    ? moveCount(plan.topics) + (plan.topics === 1 ? ' moves' : ' move') + ' with ' + (count === 1 ? 'this module.' : 'these modules.')
+    : 'Lesson IDs stay the same.'));
+  if (plan.stay) facts.append(element('li', '', displayCount(plan.stay) + ' already there, so ' + (plan.stay === 1 ? 'it stays' : 'they stay') + ' as before.'));
+  if (plan.carried) facts.append(element('li', '', displayCount(plan.carried) + ' selected inside another selected module, so ' + (plan.carried === 1 ? 'it travels' : 'they travel') + ' with it.'));
+  facts.append(element('li', '', plan.clusters
+    ? displayCount(plan.clusters) + ' linked cluster record' + (plan.clusters === 1 ? ' is' : 's are') + ' updated. Cluster grouping stays as it is.'
+    : 'No cluster records need updating.'));
+  panel.append(element('h3', '', heading), compare, facts);
+  if (plan.warnings.length) {
+    const warn = element('ul', 'move-facts move-warn');
+    warn.append(...plan.warnings.map(text => element('li', '', text)));
+    panel.append(warn);
+  }
+}
+function moveShowError(message = '') {
+  byId('moveError').textContent = message;
+  byId('moveError').hidden = !message;
+}
+// Shows a step with a fresh, unfiltered list. Step 2 scrolls to the current parent, the usual place to look.
+function moveGo(step) {
+  moveStep = step;
+  moveShowError();
+  byId('moveSearch').value = '';
+  renderMoveStep();
+  if (step === 3) return;
+  renderMoveList(['', '', '']);
+  const picked = byId('moveList').querySelector('input:checked') || (step === 2 && byId('moveList').querySelector('.move-row.current input'));
+  if (picked) picked.closest('label').scrollIntoView({ block: 'nearest' });
+}
+function openMoveNode() {
+  if (fileOperation) return;
+  moveTree = buildSyllabusTree();
+  moveTarget = movePlan = null;
+  moveSelected.clear();
+  moveType = 'topic';
+  moveGo(1);
+  byId('moveNodeDialog').showModal();
+}
+function applyMoveNode(event) {
+  event.preventDefault();
+  if (fileOperation || byId('moveNext').disabled) return;
+  moveShowError();
+  if (moveStep === 1) return moveGo(2);
+  try {
+    // Rebuilt at confirm time so a change made elsewhere since the review cannot be overwritten unseen.
+    const plan = buildMovePlan();
+    if (moveStep === 2) { movePlan = plan; return moveGo(3); }
+    if (plan.signature !== movePlan.signature) {
+      movePlan = plan;
+      renderMoveStep();
+      return moveShowError('The syllabus changed since you reviewed this. Check the details and confirm again.');
+    }
+    if (!commitConnectedEdits(plan.changes)) throw new Error('There is nothing to change.');
+    rawActionOrder.push('edit');
+    byId('moveNodeDialog').close();
+    recordsChanged();
+    announce('Moved ' + (plan.jobs.length === 1 ? plan.type + ' “' + plan.jobs[0].name + '”' : moveNoun(plan.jobs.length)) + ' to ' + moveNodeLabel(plan.target) + '. One Undo reverses it.');
+  } catch (error) {
+    if (moveStep === 3) moveGo(2);
+    moveShowError(error.message);
+  }
+}
+byId('moveNode').addEventListener('click', openMoveNode);
+byId('moveNodeForm').addEventListener('submit', applyMoveNode);
+byId('moveNodeForm').addEventListener('keydown', event => {
+  if (event.key === 'Enter' && event.target.type === 'search') event.preventDefault();
+});
+byId('moveBack').addEventListener('click', () => moveGo(moveStep - 1));
+byId('moveType').addEventListener('click', event => {
+  const type = event.target.dataset.type;
+  if (!type || type === moveType) return;
+  moveType = type;
+  moveTarget = null;
+  moveSelected.clear();
+  renderMoveStep();
+  renderMoveList();
+});
+for (const id of ['moveSearch', 'moveProgram', 'moveGrade', 'moveTerm']) {
+  byId(id).addEventListener(id === 'moveSearch' ? 'input' : 'change', () => renderMoveList());
+}
+byId('moveList').addEventListener('change', event => {
+  if (moveStep === 1) {
+    const item = moveSources[Number(event.target.value)];
+    if (event.target.checked) moveSelected.set(moveKey(item), item);
+    else moveSelected.delete(moveKey(item));
+    moveTarget = null;
+  } else moveTarget = moveTargets[Number(event.target.value)].node;
+  moveShowError();
+  moveUpdateNext();
+});
+byId('moveAll').addEventListener('change', event => {
+  for (const box of byId('moveList').querySelectorAll('input:not(:disabled)')) {
+    const item = moveSources[Number(box.value)];
+    box.checked = event.target.checked;
+    if (box.checked) moveSelected.set(moveKey(item), item);
+    else moveSelected.delete(moveKey(item));
+  }
+  moveTarget = null;
+  moveShowError();
+  moveUpdateNext();
+});
+byId('moveClear').addEventListener('click', () => {
+  moveSelected.clear();
+  moveTarget = null;
+  moveShowError();
+  renderMoveList();
+});
 function ageScopeRows() {
   const programs = new Set(byId('ageBasis').value === 'Program' ? [] : selectedChoices('ageProgram'));
   return programs.size ? rawRows.filter(row => programs.has(row[rawCol.Program])) : rawRows;
@@ -5685,6 +6188,10 @@ function syllabusRecordEdits(row, values, replacements) {
     if (field === 'Node ID' && completion?.get('Node ID') === values[index]) continue;
     propagateConnectedIds(draft, previous, kind, replacementIds(row[index], values[index], replacements[index]), rawGrade(row));
   }
+  // Where a lesson stores the same name in both boxes, renaming either one renames the lesson.
+  const nameIndex = rawCol['Name / Title'], lessonIndex = rawCol['Lesson Name / Title'];
+  if (changed('Name / Title') && !changed('Lesson Name / Title') && textValue(row[lessonIndex]).trim()
+    && titleKey(row[nameIndex]) === titleKey(row[lessonIndex]) && textValue(values[nameIndex]).trim()) values[lessonIndex] = values[nameIndex];
   let path = values[rawCol['Hierarchy Path']];
   const title = rawTitle(values);
   if (!changed('Hierarchy Path') && title !== rawTitle(row)) {
@@ -6777,6 +7284,12 @@ function openRawEditor(row = null, preset = null) {
       if (levelType) levelType.value = hierarchyLevelType(input.value, rawRecordEditor.readers[rawCol.Program]());
     });
     label.append(input);
+    if (name === 'Name / Title' && row && isLesson) {
+      const lessonName = textValue(row[rawCol['Lesson Name / Title']]).trim();
+      if (lessonName && titleKey(lessonName) !== titleKey(old)) {
+        label.append(element('span', 'field-note', 'Changing this does not rename the lesson. To rename it, edit Lesson Name / Title.'));
+      }
+    }
     home.append(label);
   });
   fields.append(advanced);
