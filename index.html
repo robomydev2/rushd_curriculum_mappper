@@ -31,6 +31,7 @@ dialog{border:1px solid var(--line);border-radius:15px;width:min(760px,100% - 24
 @media(max-width:500px){.tree-card{--branch-indent:12px;padding:11px}.tree-children{margin-left:10px}.tree-node>summary{gap:5px;padding-inline:6px}.tree-branch-action{padding-left:9px}.tree-head p{font-size:.84rem}.tree-head .button{min-height:34px;padding:5px 8px;font-size:.81rem}}
 .tree-node>summary{position:relative;padding-inline-end:45px}.tree-grip{position:absolute;z-index:1;inset-inline-end:5px;top:10px;display:grid;place-items:center;width:32px;height:30px;border:1px solid transparent;border-radius:5px;background:transparent;color:#654d96;cursor:grab;touch-action:none;user-select:none}.tree-grip:hover,.tree-grip:focus-visible{background:#fff;border-color:#c7b9e6;color:var(--violet-dark)}.tree-grip:active{cursor:grabbing}.tree-grip:before{content:"";width:13px;height:17px;background:radial-gradient(circle,currentColor 1.4px,transparent 1.7px) 0 0/6px 6px}.tree-node>summary[data-drop=inside]{outline:2px solid var(--violet);outline-offset:-2px;background:#eae0ff}.tree-node>summary[data-drop=before]:before,.tree-node>summary[data-drop=after]:before{content:"";position:absolute;z-index:2;inset-inline:2px;height:3px;border-radius:3px;background:var(--violet);pointer-events:none}.tree-node>summary[data-drop=before]:before{top:-4px}.tree-node>summary[data-drop=after]:before{bottom:-4px}.tree-node>summary:focus-visible{outline:3px solid #8464e4;outline-offset:2px}.move-note{margin:10px 0 0;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}.tree-head p+.move-note{margin-top:5px}
 .tree-badges{display:flex;flex:0 1 auto;max-width:57%;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px}.tree-badges .status-tag{max-width:100%}.tree-badges .program-tag{max-width:100%;overflow-wrap:anywhere}.tree-badges .program-tag[data-tone=ips]{background:#e2f0f7;color:#185979}.tree-grade-tag{display:inline-block;max-width:100%;padding:2px 7px;border-radius:5px;background:#eaf0fb;color:#354d79;font-size:.81rem;font-weight:650;overflow-wrap:anywhere}
+.tree-age-tag{display:inline-block;max-width:100%;padding:2px 7px;border-radius:5px;font-size:.81rem;font-weight:650;overflow-wrap:anywhere;background:#e4f4e6;color:#1f6b36}
 .tree-number{flex:none;color:var(--violet-dark);font-size:.79rem;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:600px){.tree-record>summary{display:grid;grid-template-columns:19px max-content minmax(0,1fr);column-gap:7px;row-gap:4px}.tree-badges{grid-column:3;max-width:100%;justify-content:flex-start}}
 .raw-path{min-width:245px!important}.raw-path-content{display:flex;align-items:flex-start;gap:8px}.raw-path-content .record-link{flex:1;min-width:0}.raw-leaf-delete{flex:none;padding:2px 4px;font-size:.78rem}.raw-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.raw-long{min-width:235px}.program-tag{display:inline-block;border-radius:5px;background:#eeebfb;color:#48368d;padding:2px 7px;font-size:.81rem;font-weight:700}.source-file{margin:0 0 12px;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}.source-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0}.source-fields>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}.source-fields dt{font-size:.83rem;font-weight:700;margin-bottom:4px}.source-fields dd{margin:0;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}.source-fields .source-context{max-height:240px;overflow:auto}.inline-id{display:inline-block;white-space:normal;margin-inline:2px}.mapping-links{margin-top:16px}.mapping-links h3{font-size:1rem}.mapping-link{display:flex;gap:6px 10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:6px;padding:7px 9px;background:var(--soft);border-radius:7px;font-size:.86rem}.mapping-link span{overflow-wrap:anywhere}
@@ -180,6 +181,7 @@ dialog:not(.assessment-dialog)[open]>.dialog-body{flex:1 1 auto;min-height:0;max
 .confirm-notes{margin:12px 0 0;padding-inline-start:20px;color:#3b3f56;font-size:.9rem}
 .confirm-notes li+li{margin-top:4px}
 .age-edit{position:relative;min-width:150px}
+.age-edit[hidden]{display:none}
 .age-input{width:100%;min-height:38px;padding:5px 9px;border:1px solid #d9dcea;border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:.9rem}
 .age-input::placeholder{color:#5b5f78;font-style:italic}
 .age-edit.missing .age-input{border-color:#d6a23d;background:#fffaf0}
@@ -220,7 +222,7 @@ dialog:not(.assessment-dialog)[open]>.dialog-body{flex:1 1 auto;min-height:0;max
 .syl-toolbar input[type=search]{flex:1 1 220px;min-width:180px;min-height:38px}
 .syl-toolbar .small-actions{display:flex;flex-wrap:wrap;gap:6px}.syl-edit-tools{margin-left:auto}
 .syl-toolbar .button{min-height:36px;padding:5px 11px;font-size:.86rem}
-.syl-toolbar #showMissingAge[aria-pressed=true]{background:#fff4d9;border-color:#d6a23d;color:#6b4700}
+.syl-toolbar #showMissingAge[aria-pressed=true],.syl-toolbar #showMissingDuration[aria-pressed=true]{background:#fff4d9;border-color:#d6a23d;color:#6b4700}
 .syl-toolbar #showHierarchyIssues[aria-pressed=true]{background:#fff0f0;border-color:#c53c4b;color:#962536}
 .undo-slot{display:contents}
 .syl-tree-wrap{padding:10px 12px 16px}
@@ -333,6 +335,8 @@ input[readonly]:focus,textarea[readonly]:focus{outline:none;box-shadow:none}
 .move-facts{margin:8px 0;padding-left:18px}
 .move-warn{border-left:3px solid #d98e04;background:#fff7e6;padding:8px 14px 8px 28px;color:#5c3b00}
 @media(max-width:640px){.move-compare{grid-template-columns:1fr}.move-arrow{transform:rotate(90deg);padding:4px}.move-bar select{flex:1 1 90px}.move-steps li{font-size:11.5px;flex-direction:column;text-align:center;gap:4px}}
+.age-edit:not(.missing) .age-input:not([aria-invalid=true]){border-color:transparent;background:transparent;box-shadow:none;pointer-events:none}
+.age-edit.inherited:not(.missing) .age-input::placeholder{color:#62647a;opacity:1;font-style:normal}
 </style>
 </head>
 <body>
@@ -361,7 +365,7 @@ input[readonly]:focus,textarea[readonly]:focus{outline:none;box-shadow:none}
       <div class="syl-main-head"><div><h2 id="sylTitle">Raw syllabus</h2><p id="sylSummary"></p></div></div>
       <div class="syl-toolbar" role="toolbar" aria-label="Syllabus tools">
         <input id="sylSearch" type="search" aria-label="Search the syllabus" placeholder="Search titles, IDs or paths" autocomplete="off">
-        <div class="small-actions"><button class="button" id="sylExpand" type="button">Expand all</button><button class="button" id="sylCollapse" type="button">Collapse all</button><button class="button" id="showMissingAge" type="button" aria-pressed="false">Lessons without an age</button><button class="button" id="showHierarchyIssues" type="button" aria-pressed="false">Hierarchy issues</button></div>
+        <div class="small-actions"><button class="button" id="sylExpand" type="button">Expand all</button><button class="button" id="sylCollapse" type="button">Collapse all</button><button class="button" id="showMissingAge" type="button" aria-pressed="false">Lessons without an age</button><button class="button" id="showMissingDuration" type="button" aria-pressed="false">Lessons without a duration</button><button class="button" id="showHierarchyIssues" type="button" aria-pressed="false">Hierarchy issues</button></div>
         <div class="small-actions syl-edit-tools"><span class="structure-tools"><button class="button light" id="repairHierarchy" type="button">Repair hierarchy</button><button class="button light" id="moveNode" type="button" title="Move a topic or module under a different parent">Move Syllabus Node</button></span><span class="undo-slot" id="undoSlotSyllabus"></span></div>
       </div>
       <div class="syl-tree-wrap" id="sylTreeWrap"><ul class="syl-tree" id="sylTree" aria-label="Syllabus hierarchy"></ul><div id="sylEmpty" class="syl-empty" hidden></div></div>
@@ -1296,7 +1300,7 @@ const rawTableFields = [...rawColumns.slice(0, 2), 'Age group', ...rawColumns.sl
 const rawIdFields = new Set(['Node ID', 'Parent Node ID', 'Lesson ID']);
 const rawContextFields = new Set(['Outcomes', 'Prerequisites']);
 const rawLongFields = new Set(['Description', 'Lesson Description', ...rawContextFields]);
-const state = { rows: [], source: '', view: 'raw', page: 0, drill: null, pending: null, treeOpen: null, onlyMissingAge: false, onlyHierarchyIssues: false };
+const state = { rows: [], source: '', view: 'raw', page: 0, drill: null, pending: null, treeOpen: null, onlyMissingAge: false, onlyMissingDuration: false, onlyHierarchyIssues: false };
 const pageSize = 25;
 const filterFields = { program: 'Program', grade: 'Grade', mapping: 'Mapping status' };
 const textValue = value => value == null ? '' : String(value);
@@ -2355,7 +2359,7 @@ function finishWorkspaceStart() {
 }
 function activeFilters() {
   return Boolean(byId('search').value.trim() || (!isRawView() && (state.drill || linkedSource)) ||
-    (isRawView() && (state.onlyMissingAge || state.onlyHierarchyIssues)) ||
+    (isRawView() && (state.onlyMissingAge || state.onlyMissingDuration || state.onlyHierarchyIssues)) ||
     Object.keys(filterFields).some(id => selectedChoices(id).length));
 }
 function applyFilters() {
@@ -2365,10 +2369,12 @@ function applyFilters() {
   const fixed = Object.keys(filterFields).map(id => [id, new Set(selectedChoices(id))]).filter(([, values]) => values.size);
   const linkedRows = !isRawView() && linkedSource ? new Set(linkedMappingRows(linkedSource)) : null;
   const missingAge = isRawView() && state.onlyMissingAge ? new Set(ageGateStatus().missing) : null;
+  const missingDuration = isRawView() && state.onlyMissingDuration ? new Set(rowsWithoutDuration()) : null;
   const hierarchyIssues = isRawView() && state.onlyHierarchyIssues ? new Set(rawHierarchyStatus().issues) : null;
   return currentRows().filter(row => {
     if (linkedRows && !linkedRows.has(row)) return false;
     if (missingAge && !missingAge.has(row)) return false;
+    if (missingDuration && !missingDuration.has(row)) return false;
     if (hierarchyIssues && !hierarchyIssues.has(row)) return false;
     if (!fixed.every(([id, values]) => values.has(filterValue(row, id)))) return false;
     const { drill } = state;
@@ -2400,6 +2406,7 @@ function clearFilters() {
   state.page = 0;
   state.drill = null;
   state.onlyMissingAge = false;
+  state.onlyMissingDuration = false;
   state.onlyHierarchyIssues = false;
   linkedSource = null;
 }
@@ -2472,6 +2479,7 @@ let sylOpenReady = false;
 let sylBuilt = [];
 let sylAllKeys = [];
 let sylLeafSet = new Set();
+let sylNoDuration = new Set();
 let sylHierarchyReasons = new Map();
 const sylKey = names => JSON.stringify(names.map(titleKey));
 function buildSyllabusTree() {
@@ -2530,7 +2538,8 @@ function sylVisible(root) {
   const terms = titleKey(sylSearch).split(/\s+/).filter(Boolean);
   const missing = state.onlyMissingAge ? new Set(ageGateStatus().missing) : null;
   const hierarchyIssues = state.onlyHierarchyIssues ? new Set(rawHierarchyStatus().issues) : null;
-  if (!terms.length && !missing && !hierarchyIssues) return null;
+  const noDuration = state.onlyMissingDuration ? sylNoDuration : null;
+  if (!terms.length && !missing && !noDuration && !hierarchyIssues) return null;
   const visible = new Set();
   const visit = (node, inherited) => {
     let hit = !terms.length;
@@ -2538,7 +2547,7 @@ function sylVisible(root) {
       const text = titleKey(node.names.join(' ') + ' ' + node.rows.map(row => [rawTitle(row), row[rawCol['Node ID']], row[rawCol['Lesson ID']]].join(' ')).join(' '));
       hit = terms.every(term => text.includes(term));
     }
-    const passes = (hit || inherited) && (!missing || node.rows.some(row => missing.has(row))) && (!hierarchyIssues || node.rows.some(row => hierarchyIssues.has(row)));
+    const passes = (hit || inherited) && (!missing || node.rows.some(row => missing.has(row))) && (!noDuration || node.rows.some(row => noDuration.has(row))) && (!hierarchyIssues || node.rows.some(row => hierarchyIssues.has(row)));
     let any = node.depth > 0 && passes;
     for (const child of node.children.values()) if (visit(child, inherited || (hit && terms.length > 0))) any = true;
     if (any) visible.add(node);
@@ -2635,7 +2644,9 @@ function sylRowItem(node, row, primary, visible, searching, fkey) {
   }
   line.append(count);
   const age = element('div', 'syl-age');
-  if (row) age.append(ageEditCell(row));
+  // While lessons without a duration are listed, this place takes the duration instead of the age.
+  if (row && !state.onlyMissingDuration) age.append(ageEditCell(row));
+  else if (row && sylNoDuration.has(row)) age.append(durationEditCell(row));
   line.append(age);
   const actions = element('div', 'syl-actions');
   const label = node.name || 'program';
@@ -2710,6 +2721,7 @@ function renderSyllabusTree() {
   ageCells = [];
   sylBuilt = [];
   sylHierarchyReasons = rawHierarchyStatus().reasons;
+  sylNoDuration = new Set(state.onlyMissingDuration ? rowsWithoutDuration() : []);
   const repairButton = byId('repairHierarchy');
   const directIssueCount = hierarchyRepairGroups().reduce((total, group) => total + group.rows.length, 0);
   repairButton.textContent = directIssueCount ? 'Repair hierarchy (' + displayCount(directIssueCount) + ')' : 'Repair hierarchy';
@@ -2739,9 +2751,9 @@ function renderSyllabusTree() {
       }
       empty.append(actions);
     } else {
-      empty.append(element('h3', '', 'Nothing matches'), element('p', '', state.onlyMissingAge && !sylSearch.trim() ? 'Every lesson has an age group.' : state.onlyHierarchyIssues && !sylSearch.trim() ? 'All raw syllabus rows follow the required hierarchy.' : 'No syllabus rows match your search.'));
+      empty.append(element('h3', '', 'Nothing matches'), element('p', '', state.onlyMissingAge && !sylSearch.trim() ? 'Every lesson has an age group.' : state.onlyMissingDuration && !sylSearch.trim() ? 'Every lesson has a duration.' : state.onlyHierarchyIssues && !sylSearch.trim() ? 'All raw syllabus rows follow the required hierarchy.' : 'No syllabus rows match your search.'));
       const actions = element('div', 'small-actions');
-      actions.append(button('Clear search and filters', 'button', () => { sylSearch = ''; byId('sylSearch').value = ''; state.onlyMissingAge = false; state.onlyHierarchyIssues = false; render(); }));
+      actions.append(button('Clear search and filters', 'button', () => { sylSearch = ''; byId('sylSearch').value = ''; state.onlyMissingAge = false; state.onlyMissingDuration = false; state.onlyHierarchyIssues = false; render(); }));
       empty.append(actions);
     }
   }
@@ -4752,7 +4764,8 @@ function undoRawAction() {
     applySyllabusEdits(edits, true);
     saveSyllabusOnly();
     render();
-    announce('Restored the previous age group' + (edits.length === 1 ? '.' : 's on ' + displayCount(edits.length) + ' rows.'));
+    announce(edits[0].index === rawCol['Duration (mins)'] ? 'Restored the previous duration.'
+      : 'Restored the previous age group' + (edits.length === 1 ? '.' : 's on ' + displayCount(edits.length) + ' rows.'));
     byId('undoWorkspace').focus({ preventScroll: true });
     return;
   }
@@ -4860,6 +4873,9 @@ function refreshAgeCell({ row, wrap, input, note }) {
   input.placeholder = found.inherited ? found.age : 'Add age';
   wrap.classList.toggle('inherited', !own && found.inherited);
   wrap.classList.toggle('missing', !found.age);
+  // An age that is already set is only shown here. It is changed with the row's Edit button.
+  input.readOnly = Boolean(found.age);
+  input.tabIndex = found.age ? -1 : 0;
   const branch = rawRowHasChildren(row);
   const shortSource = found.from && found.from !== sourcePath(row) ? splitSyllabusPath(found.from).at(-1) : '';
   note.textContent = !own && found.inherited
@@ -4867,6 +4883,9 @@ function refreshAgeCell({ row, wrap, input, note }) {
     : own && branch ? 'applies to rows beneath' : '';
   input.setAttribute('aria-invalid', String(Boolean(own) && !normalizeAge(own).ok));
   input.title = note.textContent;
+  // A heading with nothing of its own to show needs no empty box once every lesson beneath it has an age.
+  const lessons = !own && !found.age && branch ? rawDescendants(row).filter(child => sylLeafSet.has(child)) : [];
+  wrap.hidden = lessons.length > 0 && lessons.every(child => rawAge(child));
 }
 function refreshAgeCells() {
   ageCells = ageCells.filter(cell => cell.wrap.isConnected);
@@ -4898,6 +4917,37 @@ function ageEditCell(row) {
   input.addEventListener('change', commit);
   wrap.append(input, note);
   refreshAgeCell(cell);
+  return wrap;
+}
+const rowDuration = row => textValue(row[rawCol['Duration (mins)']]).trim();
+const rowsWithoutDuration = () => rawLeafRows().filter(row => !rowDuration(row));
+function durationEditCell(row) {
+  const wrap = element('div', 'age-edit missing');
+  const input = element('input', 'age-input');
+  input.type = 'number';
+  input.min = '1';
+  input.step = 'any';
+  input.placeholder = 'Add minutes';
+  input.setAttribute('aria-label', 'Duration in minutes for ' + rawTitle(row));
+  let current = row;
+  input.addEventListener('change', () => {
+    const value = input.value.trim();
+    const valid = Number(value) > 0;
+    input.setAttribute('aria-invalid', String(Boolean(value) && !valid));
+    if (value && !valid) { announce('Enter the duration in minutes, as a number above 0.', true); return; }
+    const index = rawCol['Duration (mins)'], before = rowDuration(current);
+    if (value === before) return;
+    const edits = [{ row: current, index, before, after: value }];
+    applySyllabusEdits(edits);
+    ageUndo.push(edits);
+    rawActionOrder.push('age');
+    saveSyllabusOnly();
+    wrap.classList.toggle('missing', !value);
+    announce('');
+    byId('undoWorkspace').disabled = !rawUndoReady();
+    updateStageControls();
+  });
+  wrap.append(input);
   return wrap;
 }
 function ageSelection() {
@@ -5660,12 +5710,13 @@ function treeRecord(row, major, sub, number) {
     badges.append(tag);
   }
   if (grade) badges.append(element('span', 'tree-grade-tag', grade));
+  const age = row[col['Age group']].trim();
+  if (age) badges.append(element('span', 'tree-age-tag', age));
   if (status) badges.append(statusTag(status));
   const recordNode = { kind: 'record', row, major, sub };
   const { item, details } = treeNode(recordNode, row, number, topic, badges.childElementCount ? badges : null);
   const body = element('div', 'tree-record-body');
   const metadata = ['Program', 'Grade', 'Course'].map(name => row[col[name]].trim()).filter(Boolean);
-  const age = row[col['Age group']].trim();
   if (age) metadata.push('Age group ' + age);
   if (metadata.length) {
     const line = element('p', 'tree-meta', metadata.join(' · '));
@@ -7805,12 +7856,17 @@ byId('proceedCluster').addEventListener('click', requestClusterStage);
 byId('confirmProceed').addEventListener('click', enterClusterStage);
 byId('showMissingAge').addEventListener('click', () => {
   state.onlyMissingAge = !state.onlyMissingAge;
-  if (state.onlyMissingAge) state.onlyHierarchyIssues = false;
+  if (state.onlyMissingAge) state.onlyMissingDuration = state.onlyHierarchyIssues = false;
+  render();
+});
+byId('showMissingDuration').addEventListener('click', () => {
+  state.onlyMissingDuration = !state.onlyMissingDuration;
+  if (state.onlyMissingDuration) state.onlyMissingAge = state.onlyHierarchyIssues = false;
   render();
 });
 byId('showHierarchyIssues').addEventListener('click', () => {
   state.onlyHierarchyIssues = !state.onlyHierarchyIssues;
-  if (state.onlyHierarchyIssues) state.onlyMissingAge = false;
+  if (state.onlyHierarchyIssues) state.onlyMissingAge = state.onlyMissingDuration = false;
   render();
 });
 byId('repairHierarchy').addEventListener('click', openHierarchyRepair);
@@ -8018,6 +8074,10 @@ byId('rawEditForm').addEventListener('submit', async event => {
   if (fileOperation) return;
   const { row, readers, renames } = rawRecordEditor;
   const values = readers.map(read => read());
+  const ageIndex = rawCol['Age group'];
+  const age = normalizeAge(values[ageIndex] || '');
+  const newAge = values[ageIndex] !== (row ? textValue(row[ageIndex]) : '');
+  if (newAge) values[ageIndex] = age.value;
   let changed;
   try {
     if (!row) {
@@ -8045,7 +8105,8 @@ byId('rawEditForm').addEventListener('submit', async event => {
   if (!changed) return;
   rawActionOrder.push('edit');
   recordsChanged();
-  announce('Syllabus record and connected fields updated.');
+  announce(newAge && !age.ok ? '“' + age.value + '” is saved, but it is not in a form like “6-7 years”. Check it before you continue.'
+    : 'Syllabus record and connected fields updated.');
 });
 byId('editForm').addEventListener('submit', event => {
   event.preventDefault();
@@ -8209,7 +8270,7 @@ document.addEventListener('keydown', event => {
 });
 byId('clear').addEventListener('click', () => { clearFilters(); render(); });
 byId('drill').addEventListener('click', () => {
-  state.drill = null; linkedSource = null; state.onlyMissingAge = false; state.onlyHierarchyIssues = false; state.page = 0; render();
+  state.drill = null; linkedSource = null; state.onlyMissingAge = false; state.onlyMissingDuration = false; state.onlyHierarchyIssues = false; state.page = 0; render();
 });
 for (const [id, step] of [['prev', -1], ['next', 1]]) {
   byId(id).addEventListener('click', () => { state.page += step; byId('scroll').scrollTop = 0; render(); });
@@ -8346,6 +8407,17 @@ function updateStageControls() {
   byId('backToSyllabus').hidden = syllabus;
   if (!syllabus) return;
   const gate = gateSummary();
+  const noDuration = rowsWithoutDuration().length;
+  if (state.onlyMissingDuration && !noDuration) {
+    state.onlyMissingDuration = false;
+    announce('Every lesson has a duration.');
+    render();
+    return;
+  }
+  const durationToggle = byId('showMissingDuration');
+  durationToggle.disabled = !noDuration && !state.onlyMissingDuration;
+  durationToggle.setAttribute('aria-pressed', String(state.onlyMissingDuration));
+  durationToggle.textContent = state.onlyMissingDuration ? 'Showing lessons without a duration ×' : 'Lessons without a duration' + (noDuration ? ' (' + displayCount(noDuration) + ')' : '');
   if (state.onlyMissingAge && !gate.missing.length) {
     state.onlyMissingAge = false;
     announce('Every lesson has an age group.');
